@@ -1,0 +1,152 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dist}{\operatorname{dist}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\raggedbottom
+\title{\vspace{-2em}Sharp oscillations in two extremal problems for primitive sets}
+\author{Christopher D. Long}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $s(n)$ be the least sum of $n$ positive integers, no two of which divide one another, and let $F(x)$ be the maximum of $\sum_{a\in A}(x-a)$ over finite primitive sets $A$. Starting from Xie's exact formula for the successive differences of $s$, we prove that both quadratic asymptotics have sharp error exponent $\alpha=\log 3/\log(9/2)$. Each remainder is bounded by a constant times the argument to the power $\alpha$ and attains this order with both signs along explicit integer sequences. The two errors cancel to within $O(\log^2 n)$ after a linear change of scale. The exponent comes from pairing consecutive terms in a sum of squared distances to the even integers.
+\end{abstract}
+
+\section{Two extremal problems}
+A finite set of positive integers is \emph{primitive} if no two distinct elements divide one another. Write $s(n)$ for the minimum sum of a primitive set of size $n$, with $s(0)=0$. Xie \cite[Theorems 1 and 3]{Xie} determined the increments of $s$ and its quadratic asymptotic. His entry \cite{OEIS} traces the minimum-sum problem to Problem 9 of the 2022 Chinese Team Selection Test.
+
+For real $x\ge0$ define
+\[
+ F(x)=\max_{A\ {\rm primitive}}\sum_{a\in A}(x-a).
+\]
+One may discard elements larger than $x$. At integer $N\ge1$ this gives
+\[
+ F(N)=\max_{A\subseteq[1,N]\ {\rm primitive}}
+ \sum_{r=1}^{N}\#\{a\in A:a<r\}.
+\]
+We follow the interpretation in \cite{Shotgun} of a question attributed there to Erd\H{o}s in Guy's collection \cite{Guy}, E4. That note gives the lower bound $13N^2/64-O(N)$, ruling out the suggested leading coefficient $1/6$. We use the explicit formulation above throughout. Counting $a\le r$ instead gives $F(N+1)$, a shift that matters for sublinear errors.
+
+Put
+\[
+ d_j=2\cdot3^j-2^j,\qquad
+ C=\frac16\sum_{j\ge0}\frac1{d_j},\qquad
+ M=\frac1{4C},\qquad \alpha=\frac{\log 3}{\log(9/2)}.
+\]
+Thus $C=0.2255481323\ldots$, $M=1.1084108629\ldots$ and $\alpha=0.7304227103\ldots$.
+\begin{theorem}\label{th}
+The remainders $R(x)=F(x)-Cx^2$ and $E(n)=s(n)-Mn^2$ satisfy
+\[
+ R(x)=O(x^\alpha),\quad E(n)=O(n^\alpha),\qquad
+ 0\le E(n)+R(2Mn)\ll\log^2(2+n).
+\]
+For each of $R(N)/N^\alpha$ and $E(N)/N^\alpha$, there are integer subsequences with a strictly positive limit and with a strictly negative limit.
+\end{theorem}
+\newpage
+\section{The exact costs and the weighted maximum}
+\begin{lemma}[Xie {\cite[Theorem 1]{Xie}}]
+Let $b_1\le b_2\le\cdots$ list, with multiplicities, the numbers $md_j$ with $j\ge0$, $m\ge1$ and $\gcd(m,6)=1$. Then $s(n)=\sum_{i=1}^n b_i$.
+\end{lemma}
+\begin{proof}
+We give a proof to make the treatment of ties explicit. Group integers as $m2^u3^v$ by their part $m$ coprime to six. In a primitive selection of $k$ elements of one group, order the exponent pairs by increasing $u$. The $u$'s strictly increase and the $v$'s strictly decrease. At position $i$, starting at zero, $u\ge i$ and $v\ge k-1-i$. Equality throughout gives a primitive diagonal of cost
+\[
+ m\sum_{i=0}^{k-1}2^i3^{k-1-i}=m(3^k-2^k).
+\]
+Its successive increments are $md_j$, so the first $n$ costs give a lower bound.
+
+Select these $n$ costs, breaking ties arbitrarily. Each group's costs increase strictly, so the selected costs within it form an initial segment. Use the corresponding diagonals. A divisibility between groups requires $m\mid m'$ with $m<m'$, hence $m'/m\ge5$. If $m'$ receives $k>0$ costs, then
+\[
+ m d_k\le 4m d_{k-1}<m'd_{k-1},
+\]
+since $4d_{k-1}-d_k=2(3^{k-1}-2^{k-1})\ge0$. Thus $m$ receives at least $k+1$ costs. Every exponent sum on its diagonal exceeds every exponent sum on the $m'$ diagonal. This precludes divisibility and proves equality.
+\end{proof}
+Writing $t_+=\max(t,0)$, we obtain immediately
+\begin{equation}\label{dual}
+ F(x)=\max_{n\ge0}\{nx-s(n)\}
+ =\sum_{i\ge1}(x-b_i)_+
+ =\sum_{j\ge0}\sum_{\substack{m\ge1\\(m,6)=1}}(x-md_j)_+ .
+\end{equation}
+
+\section{Cancellation between consecutive scales}
+Put $\rho(t)=\dist(t,2\Z)^2$ and $H_d(x)=-d\rho(x/d)/4$. Since the first $k$ positive odd numbers sum to $k^2$, completing the square gives, for $d>0$,
+\[
+ \sum_{m\ge1,\ m\ {\rm odd}}(x-md)_+
+ =\max_{k\in\Z,\ k\ge0}(kx-dk^2)=\frac{x^2}{4d}+H_d(x).
+\]
+Subtract the same expression with $3d$ in place of $d$ to exclude odd multiples of three. Summing at $d=d_j$ yields quadratic term $Cx^2$. Pairing the remaining terms gives
+\begin{equation}\label{pair}
+ R(x)=H_1(x)+\sum_{j\ge1}D_j(x),\qquad
+ D_j(x)=H_{d_j}(x)-H_{3d_{j-1}}(x).
+\end{equation}
+The terminal term $-H_{3d_J}(x)$ tends to zero since $H_d(x)=-x^2/(4d)$ for $d>x$.
+\newpage
+Write $b=d_j$ and $c=3d_{j-1}$. The crucial cancellation comes from
+\[
+ b-c=2^{j-1},\qquad b,c\asymp3^j.
+\]
+As $0\le\rho\le1$ and $\rho$ is $2$-Lipschitz, adding and subtracting $c\rho(x/b)$ gives
+$4|D_j(x)|\le(b-c)(1+2x/b)$. For $x\ge c$ this is $O(x(2/3)^j)$. For $x<c$ we have $4|D_j(x)|=x^2(b-c)/(bc)$, with the same bound. Together with $4|D_j|\le b+c$ this gives
+\begin{equation}\label{maj}
+ |D_j(x)|\ll\min\{3^j,x(2/3)^j\}.
+\end{equation}
+For $x\ge1$ split at $J=\lfloor\log_{9/2}x\rfloor$. Both $3^J$ and $x(2/3)^J$ are of order $x^\alpha$, proving the first upper bound by geometric summation.
+
+\section{Integer sequences for the two signs}
+For $a\in\{1,2\}$ put $q=\lfloor J/5\rfloor$ and let $x_J$ be a nearest multiple of $4\cdot3^{J+q}$ to $4a(9/2)^J$, choosing the smaller in a tie. Then $x_J\sim4a(9/2)^J$ since $3^{1/5}<3/2$. For fixed $k\in\Z$ set $j=J+k$ and $B=2\cdot3^j$. Eventually $j\ge1$ and $q\ge k$, so $x_J/B$ is an even integer. For $u=1,3/2$,
+\[
+ \frac{x_J}{B-u2^j}-\frac{x_J}{B}
+ =\frac{x_Ju2^j}{B^2(1-u2^j/B)}
+ \longrightarrow ua(2/9)^k .
+\]
+The two denominators are $d_j$ and $3d_{j-1}$. Both divided by $2\cdot3^J$ tend to $3^k$. By continuity and period two of $\rho$, equation \eqref{pair} gives
+\begin{equation}\label{limit}
+ \frac{2R(x_J)}{3^J}\longrightarrow L(a):=
+ \sum_{k\in\Z}3^k\left[\rho\big(\tfrac32a(2/9)^k\big)-\rho\big(a(2/9)^k\big)\right].
+\end{equation}
+Indeed, setting the summands to zero for $J+k<1$, \eqref{maj} bounds $2|D_{J+k}(x_J)|/3^J$ by a constant times $\min(3^k,(2/3)^k)$, summable on $\Z$. Thus dominated convergence applies and the normalized $H_1$ term vanishes.
+
+The negative indices contribute at most $1/2$ in absolute value. For $k\ge1$ both arguments lie in $[0,1]$, giving a total of $(5a^2/4)\sum_{k\ge1}(4/27)^k=5a^2/23$. The central terms are $-3/4$ and $1$, respectively. Hence
+\[
+ L(1)\le-\frac34+\frac12+\frac5{23}=-\frac3{92},\qquad
+ L(2)\ge1-\frac12+\frac{20}{23}>0 .
+\]
+It follows that $R(x_J)/x_J^\alpha\to L(a)/(2(4a)^\alpha)$, giving both signs.
+\newpage
+\section{Transfer to the minimum sum}
+Write $A_<(x)$ and $A_\le(x)$ for the numbers of costs strictly below and at most $x$, including multiplicities. For either convention,
+\begin{equation}\label{count}
+ A_*(x)=2Cx+O(\log(2+x)).
+\end{equation}
+Indeed each scale with $d_j\le x$ contributes $x/(3d_j)+O(1)$ by counting residues $1,5$ modulo six. There are $O(\log(2+x))$ such scales. The omitted main terms sum to $O(1)$ since $3^j\le d_j\le2\cdot3^j$.
+
+For every integer $A_<(x)\le n\le A_\le(x)$ we have $F(x)=nx-s(n)$ by \eqref{dual}. Completing the square gives
+\begin{equation}\label{square}
+ E(n)=-R(x)-M(n-2Cx)^2.
+\end{equation}
+For arbitrary $n\ge1$ take $x=b_n$. By \eqref{count}, $n=2Cb_n+O(\log(2+b_n))$, so $b_n\sim2Mn$ and $|b_n-2Mn|\ll\log(2+n)$. This proves $E(n)=O(n^\alpha)$.
+
+Set $y=2Mn$. From $F(y)\ge ny-s(n)$ we have $E(n)\ge-R(y)$. On each bounded interval $F$ is piecewise linear with finitely many corners, so $R$ is absolutely continuous there and $R'(t)=A_<(t)-2Ct$ away from the costs. Integrating between $b_n$ and $y$ and using \eqref{square} at $b_n$ yields
+\[
+ 0\le E(n)+R(y)\le |R(y)-R(b_n)|\ll\log^2(2+n).
+\]
+
+Finally take $n_J=A_<(x_J)$ for the sequences in Section 4. By \eqref{count}, $n_J\sim8Ca(9/2)^J$ and the square in \eqref{square} is $O(J^2)$. Thus \eqref{limit} gives
+\[
+ \lim_{J\to\infty}\frac{E(n_J)}{n_J^\alpha}
+ =-\frac{L(a)}{2(8Ca)^\alpha}.
+\]
+The opposite signs prove the remaining assertion of Theorem~\ref{th}.\hfill$\square$
+
+\smallskip
+\noindent\textbf{AI disclosure.} OpenAI's ChatGPT was used to develop and check the arguments, investigate prior work and draft most of the text.
+
+\begin{thebibliography}{9}\small
+\bibitem{Guy} R. K. Guy, \emph{Unsolved Problems in Number Theory}, 3rd ed., Springer, 2004. \href{https://doi.org/10.1007/978-0-387-26677-0}{doi:10.1007/978-0-387-26677-0}.
+\bibitem{Shotgun} zzyzek, \href{https://github.com/zzyzek/ShotgunConjectures/blob/53e3d24eecf3f41f70f3a207d0826729accb6156/NT/E4.3/README.md}{\emph{Guy E4: Erd\H{o}s's last question on primitive sets --- the $x^2/6$ guess is too small}}, ShotgunConjectures, NT/E4.3, November 4, 2026.
+\bibitem{OEIS} Y. Xie, \href{https://oeis.org/A383621}{A383621}, \emph{The On-Line Encyclopedia of Integer Sequences}, 2025.
+\bibitem{Xie} Y. Xie, \href{https://plouffe.fr/OEIS/OEISpdf/a383621_1.pdf}{\emph{On a solvable minimal sum antichain problem}}, May 15, 2025, 5 pp., linked from OEIS A383621.
+\end{thebibliography}
+\end{document}
