@@ -52,6 +52,20 @@ These deliberately wider bounds suffice because $\alpha>18/25$ and $(1238/927)^{
 
 ## Submission files
 
+Hexagon received *Limiting laws for two primitive-set errors* by Christopher D. Long as [2612.07692v1](https://hexagonmath.org/2612.07692v1) on December 25, 2026 at 08:16 UTC. The six-page companion to [2612.07663](https://hexagonmath.org/2612.07663) was submitted separately under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Hexagon confirmed successful PDF compilation. The receipt records submission, with publication subject to moderation.
+
+| Deposit field | Value |
+| --- | --- |
+| Primary subject | math.NT — Number Theory |
+| Cross-lists | math.CO — Combinatorics and math.PR — Probability |
+| MSC2020 | 11K65 and 11B75 |
+| Text origin | Primarily AI-generated |
+| Human understanding | Some parts |
+| [Repository snapshot](https://github.com/long-mathematics/primitive-sets/tree/60a8af7d4bdda99ef2d319d3b8b417c4e33eed19) | `60a8af7d4bdda99ef2d319d3b8b417c4e33eed19` |
+| Hexagon source-package SHA-256 | `51bfa3839fcea5ad9121c0b2561394fffe60077e4103c66c0d46d3d7715fbc63` |
+
+The source-package digest above comes from Hexagon's receipt. The table below identifies the individual files and the original ZIP. All four SHA-256 prefixes displayed by Hexagon matched the local checksums.
+
 A clean extraction compiled twice under pdfLaTeX with no warnings and reproduced the six-page text. Both scripts run from the archive's `anc/` directory and reproduced the recorded logs. The projection check above is an additional repository test.
 
 | File | SHA-256 |

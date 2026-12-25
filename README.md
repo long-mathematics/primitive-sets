@@ -9,7 +9,10 @@ Christopher D. Long · [Hexagon 2612.07663](https://hexagonmath.org/2612.07663)
 
 [Published v1](https://hexagonmath.org/2612.07663v1) · [Original source](paper/primitive-sets.tex) · [First audit](notes/audit.md) · [Earlier endpoint note](paper/endpoints.pdf)
 
-**Limiting laws for two primitive-set errors** · [Companion paper](paper/primitive-laws.pdf) · [LaTeX](paper/primitive-laws.tex) · [Audit and priority check](notes/laws-audit.md)
+**Limiting laws for two primitive-set errors**  
+Christopher D. Long · Submitted to [Hexagon 2612.07692v1](https://hexagonmath.org/2612.07692v1) on December 25, 2026 · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+[Companion PDF](paper/primitive-laws.pdf) · [LaTeX](paper/primitive-laws.tex) · [Submission details and checksums](notes/laws-audit.md#submission-files) · [Audit and priority check](notes/laws-audit.md)
 
 ## The weighted question in Guy E4
 
