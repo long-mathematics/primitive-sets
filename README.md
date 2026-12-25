@@ -3,7 +3,11 @@
 A set of positive integers is **primitive** if no two distinct members divide one another. We study two questions about finite primitive sets. How small can the sum of a set of fixed size be? How large can the sum of its counting function be?
 
 **Sharp oscillations in two extremal problems for primitive sets**  
-Christopher D. Long · Published on [Hexagon, 2612.07663v1](https://hexagonmath.org/2612.07663) · [PDF](https://hexagonmath.org/pdf/2612.07663v1) · [LaTeX](paper/primitive-sets.tex) · [Audit and priority notes](notes/audit.md)
+Christopher D. Long · [Hexagon 2612.07663](https://hexagonmath.org/2612.07663)
+
+**Version 2** · Submitted to Hexagon on December 25, 2026 · [Combined PDF](paper/primitive-sets-v2.pdf) · [LaTeX](paper/primitive-sets-v2.tex) · [Final audit and checksums](notes/v2-audit.md)
+
+[Published v1](https://hexagonmath.org/2612.07663v1) · [Original source](paper/primitive-sets.tex) · [First audit](notes/audit.md) · [Earlier endpoint note](paper/endpoints.pdf)
 
 ## The weighted question in Guy E4
 
@@ -47,21 +51,31 @@ The errors also nearly cancel. Write $R(x)=F(x)-Cx^2$ and $E(n)=s(n)-n^2/(4C)$. 
 
 ## Exact liminf and limsup
 
-The [companion note](paper/endpoints.pdf) determines **every subsequential limit** of the two normalized errors. Each set of limits is the entire closed interval between the endpoints below. Values are rounded to 13 decimal places.
+The [combined paper](paper/primitive-sets-v2.pdf) determines **every subsequential limit** of the two normalized errors. Each set of limits is the entire closed interval between the endpoints below. Values are rounded to 13 decimal places.
 
 | Normalized error | Liminf | Limsup |
 | --- | ---: | ---: |
 | $R(N)/N^\alpha$ | −0.4815548624524 | 0.4683989080896 |
 | $E(n)/n^\alpha$ | −0.8378098835402 | 0.8613415109676 |
 
-At each successive scale the phase has three possible continuations. Once the first nonzero ternary digit is fixed, the best and worst continuations can be chosen explicitly. This reduces both endpoint calculations to two real variables. Section 4 gives exact, absolutely convergent series with effective error bounds. The minimum-sum interval is obtained by reflecting the weighted interval and multiplying by $(2C)^{-\alpha}$.
+At each successive scale the phase has three possible continuations. Once the first nonzero ternary digit is fixed, the best and worst continuations can be chosen explicitly. This reduces both endpoint calculations to two real variables. Section 7 gives exact, absolutely convergent series with effective error bounds. The minimum-sum interval is obtained by reflecting the weighted interval and multiplying by $(2C)^{-\alpha}$.
 
-[Companion LaTeX](paper/endpoints.tex) · [Endpoint audit and instructions](notes/endpoints-audit.md) · [Certified intervals](notes/endpoints.txt) · [Integer checker](scripts/endpoints.py)
+[Integer certificate](notes/endpoints.txt) · [Corner check](notes/corners.txt) · [Detailed endpoint audit](notes/endpoints-audit.md)
 
 ## Reproduce the checks
 
 Run `python3 scripts/check_xie.py` with Python 3.8 or later and assertions enabled. The [checker](scripts/check_xie.py) uses only the standard library. It verifies the weighted maximum by exhaustive search through 38 and by maximum flow through 512, and certifies the first 232 minimum sums. Compare with the [recorded output](notes/results.txt).
 
-To build the [local PDF](paper/primitive-sets.pdf), run `pdflatex primitive-sets.tex` twice in the `paper` directory. The [submitted source](paper/primitive-sets.tex) has SHA-256 `3e978d4b2c24168bda196579445542c5127ef008f952652e1a24b22e3b012bac`.
+For the two endpoint calculations, use Python 3.9 or later with assertions enabled.
 
-The paper is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). ChatGPT assisted with the proofs, checks and writing.
+```sh
+python3 scripts/endpoints.py 32
+python3 scripts/corner_audit.py
+python3 scripts/crosscheck_endpoints.py
+```
+
+The [integer program](scripts/endpoints.py) encloses all four endpoints to widths below $10^{-14}$. The [second program](scripts/corner_audit.py) uses interpolation at rectangle corners to check the 13-place roundings. The [finite phase tests](scripts/crosscheck_endpoints.py) include exhaustive ternary lifts and comparisons with the original sums.
+
+To build v2, run `pdflatex primitive-sets-v2.tex` twice in the `paper` directory. The [audit](notes/v2-audit.md) records the SHA-256 checksums of the submitted package and its three files.
+
+The paper and its two ancillary scripts were submitted under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). ChatGPT developed the proofs, wrote both programs in the same research session and drafted most of the text.

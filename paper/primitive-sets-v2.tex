@@ -1,0 +1,303 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dist}{\operatorname{dist}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\raggedbottom
+\title{\vspace{-2em}Sharp oscillations in two extremal problems for primitive sets}
+\author{Christopher D. Long}
+\date{Version 2, December 25, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $s(n)$ be the least sum of a primitive set of $n$ positive integers, and let $F(x)$ be the maximum of $\sum_{a\in A}(x-a)$ over finite primitive sets $A$. Starting from Xie's formula for the increments of $s$, we determine the complete intervals of subsequential limits of the two quadratic remainders after normalization by the power $\alpha=\log 3/\log(9/2)$. Both intervals contain zero in their interior. We reduce the optimization over compatible phases to two real variables by locating the first nonzero ternary digit. Absolutely convergent series with explicit error bounds give the four endpoints. A separate integer computation encloses each endpoint in an interval of width less than $10^{-14}$.
+\end{abstract}
+
+\section{Two extremal problems}
+A finite set of positive integers is \emph{primitive} if no distinct members divide one another. Write $s(n)$ for the minimum sum at size $n$, including $s(0)=0$. For real $x\ge0$ let
+\[
+ F(x)=\max_{A\ {\rm primitive}}\sum_{a\in A}(x-a).
+\]
+Put $B=9/2$, $r=2/3$ and
+\[
+ d_j=2\cdot3^j-2^j,\quad C=\frac16\sum_{j\ge0}\frac1{d_j},\quad
+ M=\frac1{4C},\quad \alpha=\frac{\log3}{\log B}=0.7304227103\ldots .
+\]
+\begin{theorem}\label{th}
+Let $R(x)=F(x)-Cx^2$ and $E(n)=s(n)-Mn^2$. Then
+\[
+ R(x)=O(x^\alpha),\qquad E(n)=O(n^\alpha),\qquad
+ 0\le E(n)+R(2Mn)\ll\log^2(2+n).
+\]
+For the constants $L<0<U$ given by \eqref{exact}, the complete sets of subsequential limits along the positive integers are
+\[
+ \begin{array}{c|c}
+ R(N)/N^\alpha &[L,U]\\[2pt]
+ E(n)/n^\alpha &[-(2C)^{-\alpha}U,-(2C)^{-\alpha}L].
+ \end{array}
+\]
+In particular, each error attains the stated order with both signs.
+\end{theorem}
+The following numerical enclosures are separate from the analytic proof.
+\begin{center}
+\begin{tabular}{lrr}
+\hline
+Endpoint & Lower bound & Upper bound\\ \hline
+Weighted liminf & $-0.4815548624523950$ & $-0.4815548624523922$\\
+Weighted limsup & $0.4683989080895875$ & $0.4683989080895921$\\
+Minimum-sum liminf & $-0.8378098835401889$ & $-0.8378098835401809$\\
+Minimum-sum limsup & $0.8613415109675727$ & $0.8613415109675776$\\ \hline
+\end{tabular}
+\end{center}
+
+\newpage
+\section{The exact costs and the weighted maximum}
+For integral $N\ge1$ we can discard elements above $N$, giving
+\[
+ F(N)=\max_{A\subseteq[1,N]\ {\rm primitive}}
+ \sum_{t=1}^{N}\#\{a\in A:a<t\}.
+\]
+We follow the interpretation in \cite{Shotgun} of a question attributed there to Erd\H{o}s in Guy's collection \cite{Guy}, E4. That note gives the lower bound $13N^2/64-O(N)$, ruling out the suggested coefficient $1/6$. Counting $a\le t$ instead gives $F(N+1)$, a shift that matters for sublinear errors.
+
+Xie \cite[Theorems 1 and 3]{Xie} determined the increments of $s$ and proved $s(n)\sim Mn^2$. His entry \cite{OEIS} traces the problem to the 2022 Chinese Team Selection Test. The weighted formula follows by maximizing over the cardinality. Our interest is in the oscillations about these main terms.
+\begin{lemma}[Xie {\cite[Theorem 1]{Xie}}]
+Let $b_1\le b_2\le\cdots$ list, with multiplicities, the numbers $md_j$ with $j\ge0$, $m\ge1$ and $\gcd(m,6)=1$. Then $s(n)=\sum_{i=1}^n b_i$.
+\end{lemma}
+\begin{proof}
+We give a proof to make the treatment of ties explicit. Group integers as $m2^u3^v$ by their part $m$ coprime to six. In a primitive selection of $k$ elements of one group, order the exponent pairs by increasing $u$. The $u$'s strictly increase and the $v$'s strictly decrease. At position $i$, starting at zero, $u\ge i$ and $v\ge k-1-i$. Equality throughout gives a primitive diagonal of cost
+\[
+ m\sum_{i=0}^{k-1}2^i3^{k-1-i}=m(3^k-2^k).
+\]
+Its successive increments are $md_j$, so the first $n$ costs give a lower bound.
+
+Select these $n$ costs, breaking ties arbitrarily. Each group's costs increase strictly, so the selected costs within it form an initial segment. Use the corresponding diagonals. A divisibility between groups requires $m\mid m'$ with $m<m'$, hence $m'/m\ge5$. If $m'$ receives $k>0$ costs, then
+\[
+ m d_k\le 4m d_{k-1}<m'd_{k-1},
+\]
+since $4d_{k-1}-d_k=2(3^{k-1}-2^{k-1})\ge0$. Thus $m$ receives at least $k+1$ costs. Every exponent sum on its diagonal exceeds every exponent sum on the $m'$ diagonal. This precludes divisibility and proves equality.
+\end{proof}
+Writing $t_+=\max(t,0)$, we obtain immediately
+\begin{equation}\label{dual}
+ F(x)=\max_{n\ge0}\{nx-s(n)\}
+ =\sum_{i\ge1}(x-b_i)_+
+ =\sum_{j\ge0}\sum_{\substack{m\ge1\\(m,6)=1}}(x-md_j)_+ .
+\end{equation}
+
+
+Thus the two leading coefficients satisfy $C=0.2255481323\ldots$ and $M=1.1084108629\ldots$. We next explain the role of $B$. Two nearby scales of size $3^j$ differ by order $2^j$. Their reciprocal difference has order $B^{-j}$, so multiplying by $x$ separates their phases by order one near $j=\log_B x$.
+\newpage
+\section{Cancellation between consecutive scales}
+Put $\rho(t)=\dist(t,2\Z)^2$ and $H_d(x)=-d\rho(x/d)/4$. Since the first $k$ positive odd numbers sum to $k^2$, completing the square gives, for $d>0$,
+\[
+ \sum_{m\ge1,\ m\ {\rm odd}}(x-md)_+
+ =\max_{k\in\Z,\ k\ge0}(kx-dk^2)=\frac{x^2}{4d}+H_d(x).
+\]
+Subtract the same expression with $3d$ in place of $d$ to exclude odd multiples of three. Summing at $d=d_j$ yields quadratic term $Cx^2$. Pairing the remaining terms gives
+\begin{equation}\label{pair}
+ R(x)=H_1(x)+\sum_{j\ge1}D_j(x),\qquad
+ D_j(x)=H_{d_j}(x)-H_{3d_{j-1}}(x).
+\end{equation}
+The terminal term $-H_{3d_J}(x)$ tends to zero since $H_d(x)=-x^2/(4d)$ for $d>x$.
+Write $b=d_j$ and $c=3d_{j-1}$. The crucial cancellation comes from
+\[
+ b-c=2^{j-1},\qquad b,c\asymp3^j.
+\]
+As $0\le\rho\le1$ and $\rho$ is $2$-Lipschitz, adding and subtracting $c\rho(x/b)$ gives
+$4|D_j(x)|\le(b-c)(1+2x/b)$. For $x\ge c$ this is $O(xr^j)$. For $x<c$ we have $4|D_j(x)|=x^2(b-c)/(bc)$, with the same bound. Together with $4|D_j|\le b+c$ this gives
+\begin{equation}\label{maj}
+ |D_j(x)|\ll\min\{3^j,x(2/3)^j\}.
+\end{equation}
+For $x\ge1$ split at $J=\lfloor\log_B x\rfloor$. Both $3^J$ and $x(2/3)^J$ are of order $x^\alpha$, proving the first upper bound by geometric summation.
+
+\section{Transfer to the minimum sum}
+Write $A_<(x)$ and $A_\le(x)$ for the numbers of costs strictly below and at most $x$, including multiplicities. For either convention,
+\begin{equation}\label{count}
+ A_*(x)=2Cx+O(\log(2+x)).
+\end{equation}
+Indeed each scale with $d_j\le x$ contributes $x/(3d_j)+O(1)$ by counting residues $1,5$ modulo six. There are $O(\log(2+x))$ such scales. The omitted main terms sum to $O(1)$ since $3^j\le d_j\le2\cdot3^j$.
+
+For every integer $A_<(x)\le n\le A_\le(x)$ we have $F(x)=nx-s(n)$ by \eqref{dual}. Completing the square gives
+\begin{equation}\label{square}
+ E(n)=-R(x)-M(n-2Cx)^2.
+\end{equation}
+For arbitrary $n\ge1$ take $x=b_n$. By \eqref{count}, $n=2Cb_n+O(\log(2+b_n))$, so $b_n\sim2Mn$ and $|b_n-2Mn|\ll\log(2+n)$. This proves $E(n)=O(n^\alpha)$.
+
+Set $y=2Mn$. From $F(y)\ge ny-s(n)$ we have $E(n)\ge-R(y)$. On each bounded interval $F$ is piecewise linear with finitely many corners, so $R$ is absolutely continuous there and $R'(t)=A_<(t)-2Ct$ away from the costs. Integrating between $b_n$ and $y$ and using \eqref{square} at $b_n$ yields
+\[
+ 0\le E(n)+R(y)\le |R(y)-R(b_n)|\ll\log^2(2+n).
+\]
+
+
+\newpage
+\section{All limiting phases}
+Put $\rho(t)=\dist(t,2\Z)^2$, $g(t)=\rho(1-t)$ and
+$G(t,h)=g(t-3h)-g(t-2h)$. A phase sequence is a family $z_k\in\R/2\Z$ for $k\in\Z$ satisfying $3z_{k+1}=z_k$. Write $z=z_0$ with representative in $[0,2]$. The two representatives of zero give the same family of possible lifts.
+
+\begin{lemma}\label{phase}
+The set of limits of $R(N)/N^\alpha$ is exactly the range, for $1/B\le p\le1$ and all phase sequences, of
+\begin{equation}\label{range}
+ \frac{1}{2(8p)^\alpha}\sum_{k\in\Z}3^k G(z_k,pB^{-k}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $N=8p_J B^J$ with $1/B\le p_J\le1$ and $J\to\infty$. Along any sequence on which the normalized error converges, set
+$z_{J,k}=1-N/(2\cdot3^{J+k})\pmod 2$. These phases are compatible since $3\equiv1\pmod 2$. Pass to a diagonal subsequence with $p_J\to p$ and $z_{J,k}\to z_k$ for every fixed $k$. For $j=J+k$, $b=2\cdot3^j$ and $u=1,3/2$,
+\[
+ \frac{N}{b-u2^j}-\frac N b
+ =\frac{2u p_J B^{-k}}{1-u2^j/b}\longrightarrow 2u p B^{-k}.
+\]
+The denominators are $d_j$ and $3d_{j-1}$. Each divided by $2\cdot3^J$ tends to $3^k$. By \eqref{pair}, $2R(N)/3^J$ tends to the numerator series in \eqref{range}. The summands after normalization and zero extension are, by \eqref{maj}, dominated by a constant times $\min(3^k,r^k)$, and $N^\alpha=(8p_J)^\alpha3^J$.
+
+Conversely, for prescribed phases and $p$ take $q=\lfloor J/5\rfloor$. Choose the real number nearest to $8pB^J$ in
+\[
+ 2\cdot3^{J+q}(1-z_q+2\Z)
+\]
+and round it to an integer $N_J$. The relative error tends to zero since $3^{1/5}<3/2$. Before rounding, every phase at $k\le q$ agrees exactly. Rounding changes each fixed phase by at most $1/(4\cdot3^{J+k})$. The same limit proof applies, including at either boundary of the $p$ interval.
+\end{proof}
+
+\subsection*{Two signs without numerical computation}
+Take $z_k=1$ for every $k$ and $p=a/2$ with $a=1,2$. The numerator in \eqref{range} becomes
+\[
+ W(a)=\sum_{k\in\Z}3^k\left[\rho\big(\tfrac32aB^{-k}\big)-\rho\big(aB^{-k}\big)\right].
+\]
+The negative indices contribute at most $1/2$ in absolute value. For $k\ge1$ both arguments lie in $[0,1]$, giving a total of $(5a^2/4)\sum_{k\ge1}(4/27)^k=5a^2/23$. The central terms are $-3/4$ and $1$, respectively. Hence
+\[
+ W(1)\le-\frac34+\frac12+\frac5{23}=-\frac3{92},\qquad
+ W(2)\ge1-\frac12+\frac{20}{23}>0.
+\]
+\newpage
+\section{Solving the optimization over lifts}
+Digit conditions also arise in the Takagi class \cite{HS}. Here the dilation of the phase is $3$ while the dilation of the shift is $9/2$. We solve the resulting optimization directly.
+
+For $k\ge1$ write $z_k=(z+2m_k)/3^k$ modulo two, where
+$0\le m_k<3^k$ and $m_{k+1}\equiv m_k\pmod{3^k}$. Put $y=z/p$ and
+\[
+ f_k(y)=\min(1,\max(0,y/r^k-2)),\qquad
+ T(p,z)=-4p-\tfrac47 pz+\tfrac{20}{23}p^2.
+\]
+We claim that the positive-index part of the numerator series is
+\begin{equation}\label{lift}
+ T(p,z)+4p\sum_{k\ge1}r^k
+ \begin{cases}
+ f_k(y),&m_k=0,\\
+ 1-m_k/3^k,&m_k>0.
+ \end{cases}
+\end{equation}
+Indeed on $[0,2]$ we have $g(t)=(1-t)^2$. For $h=pB^{-k}$ and $t=(z+2m_k)/3^k$, expanding the two squares gives
+\[
+ G(t,h)=-2h(1+t)+5h^2+
+ 4h\min(1,\max(0,t/h-2)).
+\]
+This includes the crossing between $2h$ and $3h$ by period two. For $m_k>0$ the last factor is one since $3pr^k\le2$. Summing the resulting geometric terms gives \eqref{lift}.
+
+Let $\ell$ be the first nonzero digit position, that is, the first $k$ with $m_k>0$. Then for $k\ge\ell$,
+\[
+ 3^{\ell-1}\le m_k\le 3^k-3^{\ell-1}.
+\]
+Each boundary can be attained simultaneously at all these indices, since each choice is compatible. For the maximum take the smaller $m_k$ and for the minimum take the larger. After subtracting $T$ and dividing by $4p$, the two extrema at fixed $\ell$ are
+\[
+ S_\ell(c)=\sum_{1\le k<\ell} r^k f_k(y)+c r^\ell,\qquad
+ c=\begin{cases}18/7&\text{maximum},\\3/7&\text{minimum}.\end{cases}
+\]
+Here $\sum_{k\ge\ell}r^k 3^{\ell-1-k}=(3/7)r^\ell$. The option $\ell=\infty$ gives $S_\infty=\min(y,2)$ since $r^kf_k(y)$ measures the length of $[0,y]\cap[2r^k,3r^k]$ and these intervals tile $(0,2]$ up to endpoints.
+
+Now $S_{\ell+1}(c)-S_\ell(c)=r^\ell(f_\ell(y)-c/3)$. The factors in parentheses are nondecreasing in $\ell$. Hence the maximum occurs at $1$ or $\infty$, and the minimum at the first index with $f_\ell(y)\ge1/7$, or at infinity if $y=0$. In particular no independence assumption on successive phases is needed.
+\newpage
+\section{An exact series of finite expressions}
+For $y>0$ let $l$ be the least positive integer with $15r^l\le7y$. The previous calculation gives
+\[
+ S_+(y)=\max(12/7,\min(y,2)),\qquad
+ S_-(y)=\min(y,2)-\min(y,3r^l)+\tfrac37r^l,
+\]
+with $S_-(0)=0$. Indeed the first $l-1$ intervals run from $3r^l$ to $2$. Define on $\mathcal D=[2/9,1]\times[0,2]$
+\[
+ P_{\pm,n}(p,z)=
+ \frac{T(p,z)+4pS_\pm(z/p)+
+ \displaystyle\sum_{i=0}^{n-1}3^{-i}G(3^iz,pB^i)}
+ {2(8p)^\alpha}.
+\]
+For $n\ge1$ take $U_n$ to be the largest value of $P_{+,n}$ on $\mathcal D\cap9^{-n}\Z^2$, and $L_n$ the smallest value of $P_{-,n}$ on that same finite grid. Our exact answer is
+\begin{equation}\label{exact}
+ (L,U)=(L_1,U_1)+\sum_{n\ge1}(L_{n+1}-L_n,U_{n+1}-U_n).
+\end{equation}
+In particular, only finite comparisons and elementary powers enter each term. The coordinate errors after reaching $(L_n,U_n)$ are at most $32\cdot3^{-n}$.
+
+\noindent\textit{Proof of the error bound.}
+The omitted numerator has magnitude at most $(3/2)3^{-n}$ since $|G|\le1$. The limit functions are continuous. In fact the optimized positive tail $T+4pS_\pm$ has coordinate Lipschitz constants $16,5$ in $p,z$. To see this, $pS_+$ has constants $2,1$. For $pS_-$ take the infimum of the functions
+\[
+ \min(z,2p)-\min(z,3pr^\ell)+\tfrac37pr^\ell
+\]
+including the limit. On each linear piece their slopes in $p,z$ have absolute values at most $2,1$, respectively. Differentiating $T$ now suffices.
+
+For the entire truncated numerator the constants are at most $20(3/2)^n-4$ and $4n+5$, by the Lipschitz bound for $g$. Its magnitude is at most $3/2+4$, using $|G(t,h)|\le2h$ for the optimized positive tail. The denominator is at least two with derivative at most $16$. Moving to a grid point within $9^{-n}$ in each coordinate thus costs at most
+\[
+ (10(3/2)^n+2n+23)9^{-n}.
+\]
+Adding the truncation error gives the claimed bound. Lemma~\ref{phase} and Section~6 identify the extrema, and the geometric error implies absolute convergence in \eqref{exact}.
+
+\subsection*{Completion of the proof of Theorem~\ref{th}}
+Section~5 gives $L<0<U$. The derivative bound in Section~4 and $R(x)=O(x^\alpha)$ imply that changing $x$ by a bounded amount changes $R(x)/x^\alpha$ by $o(1)$. Hence the integers and the progression $2Mn$ sample the same limits. Also consecutive normalized weighted values differ by $o(1)$, so every intermediate value is a subsequential limit by successive crossings. Finally, Section~4 gives
+\[
+ \frac{E(n)}{n^\alpha}=-(2C)^{-\alpha}\frac{R(2Mn)}{(2Mn)^\alpha}+o(1),
+\]
+proving the claimed reflection and scaling.\hfill$\square$
+\newpage
+\section{Numerical certification}
+The table on page one follows from an integer calculation with outward rounding. The analytic conclusions above use only the geometric bounds. For the computation, maximize the limiting upper profile and the negative of the limiting lower profile separately, taking account of the signs also in the tail.
+
+\subsection*{Rectangles}
+We begin with the full domain in Section~7. At a rational point we obtain a lower bound for the desired maximum by subtracting the omitted numerator bound before dividing. Both objectives have positive maxima. We can thus ignore nonpositive lower estimates. For each rectangle we bound the numerator above and the denominator below, dropping the rectangle only if its numerator cannot be positive or its upper bound falls below a verified lower bound. We partition the remaining rectangles into smaller ones.
+
+For a rectangle with radii $h_p,h_z$, the variation of the optimized positive-index part of the numerator is at most $16h_p+5h_z$. The omitted part on the other side costs $(3/2)3^{-n}$, and the denominator varies by at most $16h_p$. For the finite sum the following refinement of the global Lipschitz estimate reduces the number of rectangles.
+In one term of the truncated sum, take the two centered residues $a,b\in[-1,1]$ whose squares give the two values of $g$. For displacements from the center of the rectangle let $u=3^i\Delta z$ and $v=B^i\Delta p$, bounded by $U',V'$ in absolute value. Before reduction modulo two, the change in the difference of the squares is
+\[
+ 2(a-b)u+2(2b-3a)v-2uv+5v^2.
+\]
+Sum the signed linear terms with weights $3^{-i}$ before maximizing over the rectangle. The nonlinear part costs at most $V'(2U'+5V')$ per term before weighting. Reducing the positively signed square can only decrease it. For the negatively signed square with center $c$, add
+\[
+ 4\max(0,|c|+U'+3V'-1)
+\]
+before weighting. This covers a wrap at either end because $U'+3V'\le2$ is checked and $t^2-(|t|-2)^2=4(|t|-1)$ for $1\le |t|\le3$.
+
+\subsection*{Arithmetic}
+We use the unit $2^{-108}$. At each center the finite sum, signed polynomial $T$ and signed lift contribution are separately rounded down, so three units cover the total loss. Error terms round up. To bound $\alpha$, use
+\[
+ \log x=2\sum_{i=0}^{95}\frac{t^{2i+1}}{2i+1}+\varepsilon,\qquad
+ t=\frac{x-1}{x+1},\qquad
+ 0\le\varepsilon\le\frac{2t^{193}}{193(1-t^2)}
+\]
+at $x=3,B$. The bounds on the quotient agree through 80 binary fractional places. For a base $b\ge1$, successive integer square roots with outward rounding enclose $b^{2^{-i}}$. Multiply the factors selected by those 80 bits, allowing one additional factor $b^{2^{-80}}$ for the upper bound. For $C$ the tail starting at index 80 is at most $3^{-80}/4$. These estimates also cover the reflected interval.
+\newpage
+\section{Independent check by interpolation}
+A second implementation avoids the local slope and wrap estimates. For a fixed sign, in each summand keep the positively signed square on the odd-integer branch nearest at the center of the box, even when a different branch would be nearer elsewhere. This gives an upper bound. Keep the negatively signed square exact. It is the maximum of the negatives of all the odd-integer branches.
+
+For each pair of branches, the difference is affine in $z$ at fixed $p$. At fixed $z$ the quadratic coefficient in $p$ is $5B^{2i}$ for the upper objective and $-5B^{2i}$ for the reflected objective, before weighting. For the latter add $5B^{2i}(p-p_0)^2$, where $p_0$ is the center. The resulting functions, their pointwise maxima over the negative branches, and the weighted sum are all separately convex. Their maximum on a rectangle is bounded by the largest corner value, by interpolation first in one variable and then the other. At the corners the added term costs $5B^{2i}h_p^2$ per term before weighting.
+
+The lower lift can also be checked without the threshold rule. As a function of $v=r^\ell$, the finite-delay expression
+\[
+ \min(y,2)-\min(y,3v)+3v/7
+\]
+decreases up to $y/3$ and increases thereafter. Only the two adjacent available powers, or the applicable boundary, need be compared. The second program checks all four roundings to 13 decimal places using these alternatives.
+
+\subsection*{Reproduction}
+Use Python 3.9 or later with assertions enabled. From the directory containing the ancillary scripts, run
+\begin{verbatim}
+python3 endpoints.py 32
+python3 corner_audit.py
+\end{verbatim}
+The first command gives the table and the second supplies the additional check. The \href{https://github.com/long-mathematics/primitive-sets}{project repository} includes logs and finite tests.
+
+\smallskip
+\noindent\textbf{AI disclosure.} OpenAI's ChatGPT developed the proofs, wrote the numerical programs, investigated prior work and drafted most of the paper. The two implementations were produced in the same research session.
+\begin{thebibliography}{9}\small
+\bibitem{Guy} R. K. Guy, \emph{Unsolved Problems in Number Theory}, 3rd ed., Springer, 2004. \href{https://doi.org/10.1007/978-0-387-26677-0}{doi:10.1007/978-0-387-26677-0}.
+\bibitem{HS} X. Han and A. Schied, \href{https://arxiv.org/abs/2001.01348}{\emph{Step roots of Littlewood polynomials and the extrema of functions in the Takagi class}}, Math. Proc. Cambridge Philos. Soc. \textbf{173} (2022), 591--618.
+\bibitem{Shotgun} zzyzek, \href{https://github.com/zzyzek/ShotgunConjectures/blob/53e3d24eecf3f41f70f3a207d0826729accb6156/NT/E4.3/README.md}{\emph{Guy E4: Erd\H{o}s's last question on primitive sets --- the $x^2/6$ guess is too small}}, ShotgunConjectures, NT/E4.3, November 4, 2026.
+\bibitem{OEIS} Y. Xie, \href{https://oeis.org/A383621}{A383621}, \emph{The On-Line Encyclopedia of Integer Sequences}, 2025.
+\bibitem{Xie} Y. Xie, \href{https://plouffe.fr/OEIS/OEISpdf/a383621_1.pdf}{\emph{On a solvable minimal sum antichain problem}}, May 15, 2025, 5 pp., linked from OEIS A383621.
+\end{thebibliography}
+\end{document}
