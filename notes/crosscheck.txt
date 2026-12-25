@@ -1,0 +1,4 @@
+40 phase tests, each with 243 depth-five lifts, passed
+500 signed rectangles and 250 power checks passed
+sign 1 J 360 direct 0.468398908088744 profile 0.468398908088797
+sign -1 J 360 direct -0.481554862450143 profile -0.481554862450185

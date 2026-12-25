@@ -45,6 +45,19 @@ The errors also nearly cancel. Write $R(x)=F(x)-Cx^2$ and $E(n)=s(n)-n^2/(4C)$. 
 0\le E(n)+R\left(\frac{n}{2C}\right)\ll\log^2(2+n).
 ```
 
+## Exact liminf and limsup
+
+The [companion note](paper/endpoints.pdf) determines **every subsequential limit** of the two normalized errors. Each set of limits is the entire closed interval between the endpoints below. Values are rounded to 13 decimal places.
+
+| Normalized error | Liminf | Limsup |
+| --- | ---: | ---: |
+| $R(N)/N^\alpha$ | −0.4815548624524 | 0.4683989080896 |
+| $E(n)/n^\alpha$ | −0.8378098835402 | 0.8613415109676 |
+
+At each successive scale the phase has three possible continuations. Once the first nonzero ternary digit is fixed, the best and worst continuations can be chosen explicitly. This reduces both endpoint calculations to two real variables. Section 4 gives exact, absolutely convergent series with effective error bounds. The minimum-sum interval is obtained by reflecting the weighted interval and multiplying by $(2C)^{-\alpha}$.
+
+[Companion LaTeX](paper/endpoints.tex) · [Endpoint audit and instructions](notes/endpoints-audit.md) · [Certified intervals](notes/endpoints.txt) · [Integer checker](scripts/endpoints.py)
+
 ## Reproduce the checks
 
 Run `python3 scripts/check_xie.py` with Python 3.8 or later and assertions enabled. The [checker](scripts/check_xie.py) uses only the standard library. It verifies the weighted maximum by exhaustive search through 38 and by maximum flow through 512, and certifies the first 232 minimum sums. Compare with the [recorded output](notes/results.txt).
