@@ -68,7 +68,7 @@ At each successive scale the phase has three possible continuations. Once the fi
 
 Choose an integer uniformly from $1$ through $X$. As $X$ grows, **neither normalized error settles into a single distribution**. The variance keeps oscillating slightly. Multiplying the cutoff by $9/2$ brings the limiting law back to the same point in its cycle.
 
-Give each integer weight proportional to $1/n$ instead. This gives equal weight to equal stretches of the logarithmic scale. **Each error now has a unique limiting distribution.** The minimum-sum law is the reflection of the weighted law, stretched by $(2C)^{-alpha}$. For ordinary sampling the minimum-sum law also shifts the cutoff from $X$ to $X/(2C)$ before reflection and stretching.
+Give each integer weight proportional to $1/n$ instead. This gives equal weight to equal stretches of the logarithmic scale. **Each error now has a unique limiting distribution.** The minimum-sum law is the reflection of the weighted law, stretched by $(2C)^{-\alpha}$. For ordinary sampling the minimum-sum law also shifts the cutoff from $X$ to $X/(2C)$ before reflection and stretching.
 
 ![Estimated logarithmic densities for the two errors and the weighted variance over one cutoff cycle](figures/laws.png)
 
