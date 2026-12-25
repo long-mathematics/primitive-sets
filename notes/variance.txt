@@ -1,0 +1,3 @@
+p 1 segments 1835 partial moment 1.4952881107607916 exact inequality passed
+p 2/3 segments 1834 partial moment 0.8696145901419563 exact inequality passed
+strict normalized variance separation passed

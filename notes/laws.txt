@@ -1,0 +1,10 @@
+15 exact integrations against covariance passed
+p 1 truncated moment x 1000 strictly between 1495 1496
+p 2/3 truncated moment x 1000 strictly between 869 870
+normalization comparison passed
+uniform factor identity passed
+100 direct lifts with geometric continuation passed
+diagnostic p 1 weighted second moment 0.018564, reflected 0.018564, max aligned gap 1.11e-16
+predicted phase variance 0.017922
+diagnostic p 2/3 weighted second moment 0.019044, reflected 0.019044, max aligned gap 1.67e-16
+predicted phase variance 0.018847
