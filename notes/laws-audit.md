@@ -2,7 +2,7 @@
 
 25 December 2026 · [Proof](../paper/primitive-laws.pdf) · [Source](../paper/primitive-laws.tex)
 
-**Finding.** No blocking error found. Two exact variance certificates take different routes through the argument. Both were developed in the same ChatGPT session. Neither external peer review nor formal verification has taken place.
+**Finding.** No blocking error found. Three exact variance certificates take different routes through the argument. All were developed in the same ChatGPT session. Neither external peer review nor formal verification has taken place.
 
 ## What could invalidate the conclusions?
 
@@ -21,6 +21,7 @@ Run with Python 3.9 or later, with assertions enabled.
 ```sh
 python3 scripts/check_laws.py
 python3 scripts/check_variance.py
+python3 scripts/check_projection.py
 ```
 
 * [Covariance calculation](../scripts/check_laws.py) · [Output](laws.txt). The periodic covariance is integrated with the correct power of three from the preimage average. Short windows are cross-checked by exact integration in the last phase, independently of that kernel. The full certificate uses the 41 indices from −20 to 20. The omitted tails cost less than 0.0013 in norm. The checks also cover 100 exact lifts, including zero, two and clipping boundaries.
@@ -28,12 +29,44 @@ python3 scripts/check_variance.py
 * **Finite-input check.** For each of two phases, the first script samples 6,000 integers at J = 36. It evaluates the weighted answer by summing residue classes. For the minimum sum it binary-searches for the last marginal cost and removes the excess tied terms. Integer arithmetic is used for cancellation before floating-point normalization. The experiment is a consistency check. Its sampling errors are large relative to the variance oscillation.
 * **Illustration.** [Plot code](../scripts/plot_laws.py) uses NumPy and Matplotlib. The left panel averages the conditional uniform densities with a fixed pseudorandom seed. The right panel truncates the covariance sum and uses trapezoidal integration for the cutoff variance. Neither panel supplies a bound for a theorem.
 
+## Third check by conditioning on a single phase
+
+[Projection calculation](../scripts/check_projection.py) · [Output](projection.txt)
+
+This check uses the preimage identity for one squared distance. It bypasses both the covariance kernel and the first-nonzero-digit formula. Let r = 2/3. Discard indices below −5 at a cost at most 1/(2·3^5) in norm. Condition on z = Z₆. The terms with −5 ≤ i ≤ 6 are deterministic functions of z. For each j ≥ 1 the conditional mean at index 6+j equals
+
+```math
+3^{6-j}G(z,p B^{-6}r^j).
+```
+
+Keep the first three of these conditional means. The remaining conditional mean has absolute value at most
+$2pr^6(r/3)^4/(1-r/3)$. The part orthogonal to functions of z has squared norm at most $(16/3)p^2r^{12}$. Indeed the uniform-circle root mean square of the derivative of g is $2/\sqrt{3}$. The triangle inequality applied to the integral of this derivative over each shift gives a norm at most $2pr^k/\sqrt{3}$ for the kth term. Sum over k ≥ 7 and use that subtracting conditional expectation is an orthogonal projection. Add the squared residual bound to the square of the conditional-mean bound before restoring the discarded negative indices.
+
+The finite conditional mean is affine between cusps. The checker orders the cusps on a common integer grid, multiplies all weights by 3^5 and updates the slope at every crossing. It checks periodic closure and zero integral exactly. Integrating the square over 442,870 segments at p = 1 and 442,141 at p = 2/3 gives the bounds
+
+```math
+\|S(1)\|_2 < 1.238,\qquad \|S(2/3)\|_2 > 0.927.
+```
+
+These deliberately wider bounds suffice because $\alpha>18/25$ and $(1238/927)^{25}<(3/2)^{18}$. The first test run exposed a floating-point negative power of three in the new checker. Clearing the weights fixed it. Its first attempted lower threshold of 0.930 also exceeded the precision of this shorter truncation. The new check uses 0.927 and proves the needed comparison directly. Neither adjustment affects the two original certificates.
+
+## Submission files
+
+A clean extraction compiled twice under pdfLaTeX with no warnings and reproduced the six-page text. Both scripts run from the archive's `anc/` directory and reproduced the recorded logs. The projection check above is an additional repository test.
+
+| File | SHA-256 |
+| --- | --- |
+| primitive-laws.tex | `b60a4adb3284b3cdc13f562490185a048a298a952833bb1c7fb4ed96478991d6` |
+| anc/check_laws.py | `cbb1168284886c3b82793218d43c0ee8f9296e0f83c7f8fe042f0b9453330464` |
+| anc/check_variance.py | `0adb638172691f0bfa62f44d3b820b629790e569c3e3a0908821a579dfbf12cd` |
+| primitive-laws.zip | `ccdb8cad181cb2e78530832d82f72aad6c17351da6cba320752762826cca75db` |
+
 ## Priority and scope
 
 The search covered both OEIS numbers, Xie's title, the two primitive-set problems, the Hexagon title and identifier, Guy E4, logarithmic and ordinary limiting laws, Takagi occupation measures, and rational self-similar digit distributions. Web and arXiv searches included indexed Hexagon material. OpenAlex returned a rate limit. No earlier external determination of these distributions was located. Recent and unindexed work remains a limitation.
 
 * [Yifan Xie](https://plouffe.fr/OEIS/OEISpdf/a383621_1.pdf), Theorem 1, gives the marginal costs. See [OEIS A383621](https://oeis.org/A383621). [Long's combined manuscript](https://github.com/long-mathematics/primitive-sets/blob/a31e2caef04ccac3d3d0af4ce5b9294328a90c06/paper/primitive-sets-v2.pdf) supplies the phase profile and its range. The new results concern frequencies, the variation among cutoffs and regularity of the laws.
-* [Akbary, Ng and Shahabi](https://arxiv.org/abs/1306.1657) give general limiting-distribution results for classical number-theoretic errors. Our proof directly averages the compatible phase profile. It does not require a hypothesis of almost periodicity.
+* [Akbary, Ng and Shahabi](https://doi.org/10.1093/qmath/hat059) give general limiting-distribution results for classical number-theoretic errors. Our proof directly averages the compatible phase profile. It does not require a hypothesis of almost periodicity.
 * [Cheng, Fang, Ma and Zhang](https://arxiv.org/abs/2612.33422) address absolute continuity of rational binary Bernoulli convolutions in a recent preprint. That claim was not used or independently audited here. The uniform convolution factor and elementary concentration estimate suffice. No priority claim is made for the digit identity in isolation.
 
 The results concern the two marginal laws. They do not assert independence at a common integer, optimal smoothness, or a classification of intervals of length comparable to X^alpha.

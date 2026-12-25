@@ -1,0 +1,3 @@
+1 segments 442870 projected second moment x 10^9, floor 1483068680
+2/3 segments 442141 projected second moment x 10^9, floor 864183180
+strict normalized variance separation passed by projection

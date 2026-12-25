@@ -72,17 +72,18 @@ Give each integer weight proportional to $1/n$ instead. This gives equal weight 
 
 ![Estimated logarithmic densities for the two errors and the weighted variance over one cutoff cycle](figures/laws.png)
 
-The left panel estimates the logarithmic densities. The right panel shows how averaging all inputs up to the cutoff dampens the variation in the weighted variance. The horizontal axis on the right is the fractional part of $log_{9/2}(X/8)$. The [plot](scripts/plot_laws.py) is illustrative. Two exact rational calculations establish that the variance changes.
+The left panel estimates the logarithmic densities. The right panel shows how averaging all inputs up to the cutoff dampens the variation in the weighted variance. The horizontal axis on the right is the fractional part of $log_{9/2}(X/8)$. The [plot](scripts/plot_laws.py) is illustrative. Three exact rational calculations establish that the variance changes.
 
 All these limiting laws have bounded, continuous densities that are positive throughout the interiors of their support intervals. The reason comes from the ternary digits of the phase. After the first nonzero digit, the remaining random series has the same distribution as the sum of an independent uniform variable and a binary series. The uniform variable smooths out the distribution. The [paper](paper/primitive-laws.pdf) gives the density formula, its Hölder exponent and the rate of convergence.
 
 ## Reproduce the checks
 
-For the distribution laws, run the [covariance calculation](scripts/check_laws.py) and the [separate integration check](scripts/check_variance.py) with Python 3.9 or later and assertions enabled.
+For the distribution laws, run the [covariance calculation](scripts/check_laws.py), [conditional integration](scripts/check_variance.py) and [single-phase check](scripts/check_projection.py) with Python 3.9 or later and assertions enabled.
 
 ```sh
 python3 scripts/check_laws.py
 python3 scripts/check_variance.py
+python3 scripts/check_projection.py
 ```
 
 The [audit](notes/laws-audit.md) explains the exact bounds and the finite-input experiment. To build the companion paper, run `pdflatex primitive-laws.tex` twice in the `paper` directory.

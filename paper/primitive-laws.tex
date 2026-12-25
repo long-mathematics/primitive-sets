@@ -3,9 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,microtype}
 \usepackage[hidelinks]{hyperref}
 \newcommand{\Z}{\mathbb Z}
-\newcommand{\E}{\mathbb E}
 \newcommand{\Law}{\mathcal L}
-\newcommand{\Var}{\operatorname{Var}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \raggedbottom
@@ -15,10 +13,10 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-The normalized errors in the weighted primitive-set maximum and the minimum sum at fixed cardinality have no ordinary limiting distribution. We determine all their subsequential laws and the unique laws under logarithmic sampling. The densities are bounded, of bounded variation, H\"older continuous and strictly positive throughout the interiors of their supports. The key observation is that a ternary series in the phase representation has a uniform convolution factor. A rational comparison of two variances detects the dependence on the cutoff. We give a power saving for approximation by the moving laws.
+A set of positive integers is primitive if no member divides another. We study the maximum of $\sum_{a\in A}(x-a)$ over finite primitive sets and the minimum sum at fixed cardinality. After removal of the quadratic main terms and normalization by the power $\alpha=\log 3/\log(9/2)$, neither error has an ordinary limiting distribution. We determine all subsequential laws and the unique laws under logarithmic sampling. Their densities are bounded, of bounded variation, H\"older continuous and strictly positive inside their support intervals. A ternary random series with a uniform convolution factor gives the densities. An exact variance comparison detects the dependence on the cutoff. We approximate the ordinary empirical distributions in Kolmogorov distance with a power saving.
 \end{abstract}
 \section{The two sampling rules}
-A primitive set consists of positive integers, no two distinct members dividing one another. Let $s(n)$ be the least sum for $n$ members and $F(x)$ the maximum of $\sum_{a\in A}(x-a)$ over finite primitive sets $A$. Put
+Let $s(n)$ be the least sum of an $n$-element primitive set and $F(x)$ the maximum of $\sum_{a\in A}(x-a)$ over finite primitive sets $A$. Put
 \[
  B=9/2,\quad r=2/3,\quad \alpha=\log_B3,\quad
  C=\sum_{j\ge0}\frac{1}{6(2\cdot3^j-2^j)},\quad c=(2C)^{-1}.
@@ -27,14 +25,14 @@ Write $R(x)=F(x)-Cx^2$, $E(n)=s(n)-cn^2/2$ and
 \[
  W(x)=R(x)/x^\alpha,\qquad V(n)=E(n)/n^\alpha,\qquad D(t)=-c^\alpha t .
 \]
-For integer $X$ let $P_X(f)$ give equal mass to the values $f(1),\ldots,f(X)$, with multiplicity, and let $Q_X(f)$ give them weights $1/(nH_X)$, where $H_X=\sum_{n\le X}1/n$.
+For a positive integer $X$ let $P_X(f)$ give equal mass to the values $f(1),\ldots,f(X)$, with multiplicity, and let $Q_X(f)$ give them weights $1/(nH_X)$, where $H_X=\sum_{n\le X}1/n$.
 
 Let $(Z_k)_{k\in\Z}$ be uniform compatible phases modulo two. Thus $Z_0$ is uniform on $[0,2)$, $3Z_{k+1}=Z_k\bmod 2$, and successive lifts to the right choose uniformly among the three preimages, independently at each step. Every $Z_k$ is uniform. For $g(t)=\operatorname{dist}(t,1+2\Z)^2$ put $G(t,h)=g(t-3h)-g(t-2h)$. For $p>0$ define
 \begin{equation}\label{eq:phase}
  S(p)=\sum_{k\in\Z}3^kG(Z_k,pB^{-k}),\qquad
  \mu_p=\Law\left(\frac{S(p)}{2(8p)^\alpha}\right).
 \end{equation}
-The bound $|G(t,h)|\le\min(1,2h)$ for $h\ge0$ gives local uniform convergence. Stationarity under the index shift gives $\mu_{Bp}=\mu_p$. Each law has mean zero by translation invariance. Define
+The bound $|G(t,h)|\le\min(1,2h)$ for $h\ge0$ gives local uniform convergence. Each finite window is determined by its last phase, which is uniform. The process is therefore stationary, so shifting the index and using $B^\alpha=3$ gives $\mu_{Bp}=\mu_p$. Each law has mean zero by translation invariance. Define
 \[
  \nu_p=\frac1p\int_0^p\mu_u\,du,\qquad
  \nu_*=\frac1{\log B}\int_{1/B}^1\mu_u\,\frac{du}{u}.
@@ -56,7 +54,7 @@ All the laws in \eqref{eq:phase} and their stated mixtures have bounded densitie
 \[
  \beta=\frac{\log 2}{2\log(3/2)}.
 \]
-The bounds are uniform. Each density is strictly positive on the interior of its support interval. All the $\nu_p$ and $\nu_*$ have the same support $[L,U]$, the full interval of limit points of $W(n)$. The corresponding support for $V$ is $[-c^\alpha U,-c^\alpha L]$.
+The bounds are uniform in the scale parameter. Each density is strictly positive on the interior of its support interval. All the $\nu_p$ and $\nu_*$ have the same support $[L,U]$, the full interval of limit points of $W(n)$. The corresponding support for $V$ is $[-c^\alpha U,-c^\alpha L]$.
 \end{theorem}
 
 The phase profile comes from the sharp oscillation analysis in \cite{Long}. Knowing its range does not specify the distribution, since the phases at consecutive scales are dependent. Logarithmic limiting distributions for other arithmetic errors are studied, for example, in \cite{ANS}. Here uniform sampling retains a dependence on the last scale.
@@ -74,7 +72,7 @@ If $U_0$ is uniform on $[0,3]$ and independent of $Y$, then $H$ has the law of $
 It is bounded by $1/3$, has variation at most $2/3$, is $\beta$-H\"older and is positive on $(0,6)$.
 \end{lemma}
 \begin{proof}
-With independent summands, $T_0+rU_0$ and $U_0+\epsilon_0$ have the same density, successively $1,2,2,1$ divided by six on the four unit intervals from 0 to 4. Thus $U_0+Y$ satisfies the recursion in law $H=T_0+rH'$ with $H'$ an independent copy. Iterating gives uniqueness among bounded laws.
+With independent summands, $T_0+rU_0$ and $U_0+\epsilon_0$ have the same density, with values $1/6,2/6,2/6,1/6$ on the four unit intervals from 0 to 4. Thus $U_0+Y$ satisfies the recursion in law $H=T_0+rH'$ with $H'$ an independent copy. Iterating gives uniqueness among bounded laws.
 
 The support of $Y$ is $[0,3]$ since the two contracted intervals cover it. Its even-index sum has ratio $r^2=4/9<1/2$. At depth $m$ its cylinders have gaps at least a constant times $(4/9)^m$, and mass $2^{-m}$. Thus the mass in any interval of length $b$ is $O(b^\beta)$, by choosing the comparable cylinder scale. Conditioning on the odd digits preserves the bound. The density formula now gives continuity, the H\"older estimate and positivity. Variation follows by averaging translates of a uniform density.
 \end{proof}
@@ -91,7 +89,7 @@ in conditional law, with $H$ independent. Indeed, for $t\in[0,2]$, $h=pB^{-k}$, 
 \[
  G(t,h)=-2h(1+t)+5h^2+4h\min(1,\max(0,t/h-2)).
 \]
-The clipped term is one for $m_k>0$ since $3pr^k\le2$. Summing uses
+The clipped term is $f_k$ for $m_k=0$ and one for $m_k>0$ since $3pr^k\le2$. The intervals $[2r^k,3r^k]$ for $1\le k<\ell$ tile $[3r^\ell,2]$ up to endpoints, giving $A_\ell=\min(y,2)-\min(y,3r^\ell)$. Summing uses
 \[
  \sum_{k\ge1}(r/3)^k m_k=\tfrac37\sum_{j\ge1}r^jD_j .
 \]
@@ -103,13 +101,13 @@ Let $b_{\ell d}(p,z)$ be \eqref{eq:lift} at $H=0$ divided by $2(8p)^\alpha$, and
  \frac{3^{-\ell}}{a_\ell(p)}
  h\left(\frac{b_{\ell d}(p,z)-t}{a_\ell(p)}\right)\,dz .
 \end{equation}
-The sup norm and variation estimates sum since $3r>1$. The H\"older seminorms sum since $3r^{1+\beta}>1$. Convergence is uniform for the densities, which are jointly continuous in $p,t$. The same regularity in $t$ holds for mixtures and their fixed rescalings.
+The sup norm and variation estimates sum since $3r>1$. The H\"older seminorms sum since $3r^{1+\beta}>1$. Convergence is uniform for the densities, which are jointly continuous in $p,t$. Here $3r^{1+\beta}=\sqrt{2}$. The same regularity in $t$ holds for mixtures and their fixed rescalings.
 
 For fixed $p,z,\ell$, the two open positivity intervals for the bracket in \eqref{eq:lift} overlap, with union
 \[
  A_\ell+r^\ell(3/7,18/7).
 \]
-In these same coordinates the next interval is $(f_\ell+2/7,f_\ell+12/7)$, which intersects $(3/7,18/7)$ for every $0\le f_\ell\le1$. The union therefore remains an open interval. For each fixed pair $(\ell,d)$ the open interval sweeps out a connected set as $z$ varies, by continuity of its endpoints. These sets intersect in a chain by the fixed-$z$ argument. Every point of this union receives positive density from a positive length of $z$ values. The same argument applies to mixing over $p$ with full support on a cycle. The closure is the full range of the continuous phase profile, since every finite phase neighborhood has positive probability. This gives the endpoints in \cite{Long}.
+In these same coordinates the next interval is $(f_\ell+2/7,f_\ell+12/7)$, which intersects $(3/7,18/7)$ for every $0\le f_\ell\le1$. The union therefore remains an open interval. For each fixed pair $(\ell,d)$ the open interval sweeps out a connected set as $z$ varies, by continuity of its endpoints. These sets intersect in a chain by the fixed-$z$ argument. Every point of this union receives positive density from a positive length of $z$ values. For mixing over $p$ the same argument works by joint continuity, since every open scale interval in the cycle receives positive mass. The closure is the full range of the continuous phase profile, since every finite phase neighborhood has positive probability. This gives the endpoints in \cite{Long}.
 \newpage
 \section{From the exact costs to moving distributions}
 We give the estimates needed to pass from individual limit points to frequencies. By Xie's increment formula \cite[Theorem 1]{Xie}, with $d_j=2\cdot3^j-2^j$, the costs are $md_j$ for $(m,6)=1$, $m\ge1$, with multiplicity. Maximizing $nx-s(n)$ sums the positive parts of $x-md_j$. For odd $m$ alone the sum is $\max_{k\ge0,\ k\in\Z}(kx-d_jk^2)$. Subtracting the odd multiples of three and completing the square gives
@@ -119,7 +117,11 @@ We give the estimates needed to pass from individual limit points to frequencies
 \]
 The terminal correction tends to zero. Each difference is $O(\min(3^j,xr^j))$. Indeed $b=d_j$ and $b'=3d_{j-1}$ have gap $2^{j-1}$. For $x\ge b'$ use the Lipschitz constant two of $g$, and below $b'$ use $H_b(x)=-x^2/(4b)$ for both terms. Splitting at $\log_B x$ proves $R(x)=O(x^\alpha)$.
 
-Counting the two allowed residues modulo six at each scale gives $2Cx+O(\log(2+x))$ costs below $x$, also with inclusive counting. The omitted geometric main terms are bounded. Thus $R'(x)=O(\log(2+x))$ away from the corners, with local absolute continuity. The $n$th cost $b_n$ satisfies $b_n=cn+O(\log(2+n))$. The contact equality $F(b_n)=nb_n-s(n)$ and integration of $R'$ yield
+Counting the two allowed residues modulo six at each scale gives $2Cx+O(\log(2+x))$ costs below $x$, also with inclusive counting. The omitted geometric main terms are bounded. Thus $R'(x)=O(\log(2+x))$ away from the corners, with local absolute continuity. The $n$th cost $b_n$ satisfies $b_n=cn+O(\log(2+n))$. The contact equality $F(b_n)=nb_n-s(n)$ gives
+\[
+ E(n)=-R(b_n)-C(b_n-cn)^2 .
+\]
+Integrating $R'$ between $b_n$ and $cn$ yields
 \begin{equation}\label{eq:transfer}
  V(n)=D(W(cn))+O(n^{-\alpha}\log^2(2+n)).
 \end{equation}
@@ -166,7 +168,7 @@ The measures $\mu_p$ also occur as local laws. Take integers $X,H$ tending to in
 
 Indeed first fix a truncation depth $m$. The two discarded tails are uniformly $O(r^m)$, and the retained expansion has error $o(1)$ as $J\to\infty$. These estimates hold also on a slightly enlarged compact scale interval, so there is no boundary exception. Freeze the first coordinate at $p$ by continuity. In the input variable the period of the top phase is $4\cdot3^{J+m}/a=O_m(X^\alpha)$, so the uncovered fraction at the two ends tends to zero. Use the same rounding comparison and then let $m\to\infty$.
 
-In contrast, if $H=o(X^\alpha)$, every fixed finite window of phases varies by $o(1)$ over the sample. The same truncation argument shows that the oscillation there tends to zero. Only point masses can occur as weak limits in that regime. These two statements leave the transition scale $H\asymp X^\alpha$ aside.
+If $H=o(X^\alpha)$, every fixed finite window of phases varies by $o(1)$ over the sample. The same truncation argument shows that the oscillation there tends to zero. Only point masses can occur as weak limits in that regime. These two statements leave the transition scale $H\asymp X^\alpha$ aside.
 
 \newpage
 \section{Why the ordinary distributions do not converge}
@@ -190,14 +192,14 @@ Direct rational summation gives
 The omitted terms have absolute sum at most $3^{-20}/2+4pr^{20}<0.0013$ for $p\le1$. The triangle inequality in $L^2$ gives $\|S(1)\|_2<1.23$ and $\|S(2/3)\|_2>0.93$. Since $B^7<3^{10}$ and $(123/93)^{10}<(3/2)^7$, the ratio of these norms is smaller than $(3/2)^\alpha$. This proves the strict variance comparison after normalization. The continuous variance of $\nu_p$ thus takes a nondegenerate interval of values. This completes the proof of Theorem~\ref{main}.
 
 \smallskip
-\noindent\textbf{Checks and scope.} The \href{https://github.com/long-mathematics/primitive-sets/blob/main/scripts/check_laws.py}{verification script} evaluates the finite sums with fractions and checks shorter windows by exact integration. A \href{https://github.com/long-mathematics/primitive-sets/blob/main/scripts/check_variance.py}{second certificate} integrates \eqref{eq:lift} directly, keeping $-6\le k\le0$ in $J$ and $\ell\le14$. The two errors are at most $1/(2\cdot3^6)$ in norm for the discarded negative indices and $(11/2)^2 3^{-14}$ in second moment for the omitted event.
+\noindent\textbf{Checks and scope.} The \href{https://github.com/long-mathematics/primitive-sets/blob/d899d05fbe6351568d02dcb05bcbcdbaa5243946/scripts/check_laws.py}{verification script} evaluates the finite sums with fractions and checks shorter windows by exact integration. A \href{https://github.com/long-mathematics/primitive-sets/blob/d899d05fbe6351568d02dcb05bcbcdbaa5243946/scripts/check_variance.py}{second certificate} integrates \eqref{eq:lift} directly, keeping $-6\le k\le0$ in $J$ and $\ell\le14$. The two errors are at most $1/(2\cdot3^6)$ in norm for the discarded negative indices and $(11/2)^2 3^{-14}$ in second moment for the omitted event.
 
-The proof uses only a concentration bound for the binary series. A recent preprint \cite{CFMZ} addresses absolute continuity of rational binary Bernoulli convolutions themselves. No result from it is needed here.
+Run \texttt{python3 check\_laws.py} and \texttt{python3 check\_variance.py} in \texttt{anc/} with Python 3.9 or later and assertions enabled. The proof uses only a concentration bound for the binary series. A recent preprint \cite{CFMZ} addresses absolute continuity of rational binary Bernoulli convolutions themselves. No result from it is needed here.
 
 \smallskip
 \noindent\textbf{AI disclosure.} OpenAI's ChatGPT developed the arguments, wrote the programs, searched the literature and drafted the text.
 \begin{thebibliography}{9}\small
-\bibitem{ANS} A. Akbary, N. Ng and M. Shahabi, \emph{Limiting distributions of the classical error terms of prime number theory}, \href{https://arxiv.org/abs/1306.1657}{arXiv:1306.1657}.
+\bibitem{ANS} A. Akbary, N. Ng and M. Shahabi, \emph{Limiting distributions of the classical error terms of prime number theory}, \href{https://doi.org/10.1093/qmath/hat059}{Quart. J. Math. \textbf{65} (2014), 743--780}.
 \bibitem{CFMZ} G. Cheng, X. Fang, X. Ma and H. Zhang, \emph{Absolute continuity and sharp $L^r$ thresholds for rational Bernoulli convolutions}, \href{https://arxiv.org/abs/2612.33422}{arXiv:2612.33422}.
 \bibitem{Long} C. D. Long, \emph{Sharp oscillations in two extremal problems for primitive sets}, \href{https://hexagonmath.org/2612.07663}{Hexagon 2612.07663}, \href{https://github.com/long-mathematics/primitive-sets/blob/a31e2caef04ccac3d3d0af4ce5b9294328a90c06/paper/primitive-sets-v2.pdf}{version 2 manuscript}, 2026.
 \bibitem{Xie} Y. Xie, \href{https://plouffe.fr/OEIS/OEISpdf/a383621_1.pdf}{\emph{On a solvable minimal sum antichain problem}}, May 15, 2025, linked from \href{https://oeis.org/A383621}{OEIS A383621}.
