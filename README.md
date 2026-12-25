@@ -10,7 +10,7 @@ Christopher D. Long · Published on [Hexagon, 2612.07663v1](https://hexagonmath.
 For a positive integer $N$, count the members of a primitive set $A$ strictly below each integer from $1$ through $N$, then add the counts. Each member $a$ contributes $N-a$.
 
 ```math
-F(N)=\max_{A}\sum_{r=1}^{N}\#\{a\in A:a<r\}
+F(N)=\max_{A}\sum_{r=1}^{N}\#\{a\in A:a \lt r\}
     =\max_{A}\sum_{a\in A}(N-a).
 ```
 
